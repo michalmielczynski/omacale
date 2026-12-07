@@ -83,6 +83,10 @@ VERIFIED_SERVICES = {
     # Omarchy dev, 2f5ef897e: PAM settles once, lockIdleMonitor blanks after
     # quiet input (bound keys never reach the lock surface)
     "51707693351f7d9b5204d2ed5b75a88c7a1cbc7ce79b9c20cbe3767132e02b57",
+    # Omarchy 4.6.0 (stable): the wallpaper request carries a version prefix and
+    # a decode size, set on the view as backgroundVersionPrefix and
+    # wallpaperDecodeSize (declared in the wrapper, forwarded to the stock view)
+    "62ee28db8469fe7e57d0b2f950077c483778416402a2ff0d2c06c3c8bf06fe3c",
 }
 
 HOME = os.path.expanduser("~")
