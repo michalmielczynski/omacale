@@ -22,7 +22,23 @@ Rectangle {
   property bool vertical: true
   readonly property var monitor: Hyprland.monitorFor(screen)
   readonly property var cfg: Config.o.bar.workspaces
-  readonly property int shown: Math.max(1, cfg.shown)
+  // Dynamic slot count: one empty slot past the highest workspace that exists
+  // on this monitor (specials excluded), never fewer than the configured
+  // `shown`. Hyprland workspaces are refreshed on workspace/moveworkspace
+  // events (see the Connections below), so this grows as new ones appear.
+  readonly property int highestId: {
+    let m = 0
+    const v = Hyprland.workspaces.values
+    for (let i = 0; i < v.length; i++) {
+      const w = v[i]
+      if (!w) continue
+      if (root.monitor && w.monitor && w.monitor !== root.monitor) continue
+      if (w.name && w.name.startsWith("special:")) continue
+      if (w.id > m) m = w.id
+    }
+    return m
+  }
+  readonly property int shown: Math.max(1, cfg.shown, highestId + 1)
   readonly property int activeId: monitor && monitor.activeWorkspace ? monitor.activeWorkspace.id : 1
   readonly property int groupOffset: Math.floor((activeId - 1) / shown) * shown
   readonly property var focusedShapes: ["slanted", "oval", "pill", "triangle", "arrow", "diamond", "pentagon", "gem",
